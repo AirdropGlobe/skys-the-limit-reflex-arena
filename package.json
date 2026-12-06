@@ -1,0 +1,1 @@
+{"description":"Sky's the Limit: Reflex Arena — a Cloud9 booth mini game (Cloud9 x JetBrains Hackathon 2026, Category 3: Event Mini Game).","devDependencies":{"typescript":"^5.6.0"},"name":"skys-the-limit-reflex-arena","private":true,"scripts":{"build":"tsc -p tsconfig.json","dev":"tsc -p tsconfig.json --watch"},"type":"module","version":"1.0.0"}
