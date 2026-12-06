@@ -826,10 +826,10 @@ function avgReaction(): number {
 }
 
 function rankTitle(score: number): string {
-  if (score >= 5200) return "☁ CLOUD CHAMPION";
-  if (score >= 4200) return "⚡ STORM PILOT";
-  if (score >= 3200) return "🎯 SKY MARKSMAN";
-  if (score >= 2200) return "🌤 CLOUD HOPPER";
+  if (score >= 15000) return "☁ CLOUD CHAMPION";
+  if (score >= 10000) return "⚡ STORM PILOT";
+  if (score >= 6500) return "🎯 SKY MARKSMAN";
+  if (score >= 3500) return "🌤 CLOUD HOPPER";
   return "🐣 ROOKIE PILOT";
 }
 
@@ -844,7 +844,7 @@ function drawResults(): void {
   const rows: Array<[string, string]> = [];
   if (runKind === "grand" || runKind === "flick") {
     const acc = stats.flickShots > 0 ? Math.round((stats.flickHits / stats.flickShots) * 100) : 0;
-    rows.push(["Flick Shot", `${Math.round(stats.flickScore).toLocaleString()}  ·  ${stats.flickHits} hits · ${acc}% acc · best combo ×${stats.flickBestCombo}`]);
+    rows.push(["Flick Shot", `${Math.round(stats.flickScore).toLocaleString()}  ·  ${stats.flickHits} hits · ${acc}% acc · best streak ${stats.flickBestCombo}`]);
   }
   if (runKind === "grand" || runKind === "reaction") {
     const avg = avgReaction();
@@ -1031,8 +1031,10 @@ function frame(ts: number): void {
   lastTs = ts;
   const time = ts / 1000;
 
-  // booth idle behaviour: fall back to attract after 30s without input
-  if ((screen === "results" || screen === "board") && params.get("display") !== "1" && ts - lastInteract > 30000) {
+  // booth idle behaviour: fall back to attract after 60s without input —
+  // but never while a player is entering their name for the leaderboard
+  const enteringName = screen === "results" && nameActive && !savedScore;
+  if ((screen === "results" || screen === "board") && !enteringName && params.get("display") !== "1" && ts - lastInteract > 60000) {
     goHome();
   }
 
