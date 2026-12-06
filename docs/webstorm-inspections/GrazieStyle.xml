@@ -1,0 +1,14 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/src/main.ts</file>
+  <line>1034</line>
+  <module>game</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/main.ts" />
+  <problem_class id="GrazieStyle" severity="STYLE_SUGGESTION" attribute_key="TEXT_STYLE_SUGGESTION">Style</problem_class>
+  <description>British roots ending with '-our' usually have '-or' in American English</description>
+  <highlighted_element>behaviour</highlighted_element>
+  <language>TypeScript</language>
+  <offset>16</offset>
+  <length>9</length>
+</problem>
+</problems>

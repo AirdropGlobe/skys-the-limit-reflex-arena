@@ -1,0 +1,14 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/src/storage.ts</file>
+  <line>78</line>
+  <module>game</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/storage.ts" />
+  <problem_class id="JSUnusedGlobalSymbols" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused global symbol</problem_class>
+  <description>Unused method clear</description>
+  <highlighted_element>clear</highlighted_element>
+  <language>JavaScript</language>
+  <offset>2</offset>
+  <length>5</length>
+</problem>
+</problems>

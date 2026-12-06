@@ -1,0 +1,14 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/src/main.ts</file>
+  <line>793</line>
+  <module>game</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/main.ts" />
+  <problem_class id="JSUnusedAssignment" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused assignment</problem_class>
+  <description>The value assigned to 'y' is never used</description>
+  <highlighted_element>y</highlighted_element>
+  <language>TypeScript</language>
+  <offset>2</offset>
+  <length>1</length>
+</problem>
+</problems>

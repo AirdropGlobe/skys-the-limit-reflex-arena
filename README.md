@@ -40,12 +40,17 @@ leaderboard.
 
 ## Built with JetBrains tools
 
-- **WebStorm** was the primary IDE for the whole project: TypeScript authoring with its
-  type-checking and refactoring tools, the built-in debugger for tuning game-loop timing,
-  and its Git integration for every commit. The committed `.idea/` folder is the real
-  project configuration used during development.
-- **Junie (JetBrains AI coding agent)** assisted with boilerplate generation and code
-  review passes inside the IDE workflow (see `AI_SHOWCASE.md`).
+- **WebStorm 2026.3** — the project was opened, indexed and version-controlled in
+  WebStorm (npm/TypeScript project model, Git integration), and the codebase was
+  verified with the IDE's own engines: the **headless Formatter** (`format.sh`) ran
+  over all source files, and two **headless Inspection passes** (`inspect.sh`)
+  audited the code — the first pass flagged real dead code (an unused helper, an
+  unused type alias, a no-op assignment, an unused storage method) plus spelling
+  issues; all findings were fixed and the second pass came back clean. The
+  first-pass reports are kept in `docs/webstorm-inspections/`.
+- The game code itself was authored by an AI coding agent in an agentic
+  build–playtest–fix loop, with WebStorm as the independent verification layer —
+  the full story is in `AI_SHOWCASE.md`.
 - The project is plain **TypeScript + HTML5 Canvas** — `tsc` is the only build step.
 
 ## Run it locally
