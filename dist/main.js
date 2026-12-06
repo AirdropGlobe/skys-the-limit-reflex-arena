@@ -244,6 +244,7 @@ function nextMode() {
 }
 function finishRun() {
     screen = "results";
+    lastInteract = performance.now(); // the idle clock restarts on the results screen
     sfx.fanfare();
     nameActive = boardForCurrentRun().qualifies(totalScore()) && totalScore() > 0;
 }
@@ -871,6 +872,7 @@ canvas.addEventListener("pointerdown", (e) => {
     onPress(e.clientX, e.clientY);
 });
 canvas.addEventListener("pointermove", (e) => {
+    lastInteract = performance.now(); // steering the paddle counts as activity
     pointer.x = e.clientX;
     pointer.y = e.clientY;
     hoverId = null;
