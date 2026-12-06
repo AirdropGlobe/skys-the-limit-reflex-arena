@@ -1,4 +1,4 @@
-// Sky's the Limit: Reflex Arena — a Cloud9 booth mini game.
+// Sky's the Limit: Reflex Arena — a Cloud9 booth mini-game.
 // Three pro-gamer skill drills in one sub-3-minute session:
 //   1. Flick Shot  — aim trainer (click targets fast, build combos)
 //   2. Reaction Rush — reaction-time drill (wait for green, click!)
@@ -11,9 +11,6 @@ import { Leaderboard } from "./storage.js";
 const TAU = Math.PI * 2;
 function rand(min, max) {
     return min + Math.random() * (max - min);
-}
-function randInt(min, max) {
-    return Math.floor(rand(min, max + 1));
 }
 function clamp(v, min, max) {
     return Math.max(min, Math.min(max, v));
@@ -670,7 +667,6 @@ function drawAttract(time) {
         { id: "catch", x: bx, y: y + 166, w: bw / 2 - 6, h: 62, label: "Cloud Catch", sub: "track & dodge · 40s" },
         { id: "board", x: bx + bw / 2 + 6, y: y + 166, w: bw / 2 - 6, h: 62, label: "Leaderboard", sub: "today's best" },
     ];
-    y += 0;
     for (const b of buttons)
         drawButton(b);
     const lb = boards.grand.topToday(3);
@@ -921,7 +917,7 @@ function frame(ts) {
     const dt = Math.min(0.05, (ts - lastTs) / 1000);
     lastTs = ts;
     const time = ts / 1000;
-    // booth idle behaviour: fall back to attract after 60s without input —
+    // booth idle behavior: fall back to attract after 60s without input —
     // but never while a player is entering their name for the leaderboard
     const enteringName = screen === "results" && nameActive && !savedScore;
     if ((screen === "results" || screen === "board") && !enteringName && params.get("display") !== "1" && ts - lastInteract > 60000) {

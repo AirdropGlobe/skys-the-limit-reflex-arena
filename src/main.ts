@@ -1,4 +1,4 @@
-// Sky's the Limit: Reflex Arena — a Cloud9 booth mini game.
+// Sky's the Limit: Reflex Arena — a Cloud9 booth mini-game.
 // Three pro-gamer skill drills in one sub-3-minute session:
 //   1. Flick Shot  — aim trainer (click targets fast, build combos)
 //   2. Reaction Rush — reaction-time drill (wait for green, click!)
@@ -15,10 +15,6 @@ const TAU = Math.PI * 2;
 
 function rand(min: number, max: number): number {
   return min + Math.random() * (max - min);
-}
-
-function randInt(min: number, max: number): number {
-  return Math.floor(rand(min, max + 1));
 }
 
 function clamp(v: number, min: number, max: number): number {
@@ -60,7 +56,6 @@ const boards = {
   reaction: new Leaderboard("reaction"),
   catch: new Leaderboard("catch"),
 };
-type BoardName = keyof typeof boards;
 
 // ---------------------------------------------------------------- particles
 
@@ -790,7 +785,6 @@ function drawAttract(time: number): void {
     { id: "catch", x: bx, y: y + 166, w: bw / 2 - 6, h: 62, label: "Cloud Catch", sub: "track & dodge · 40s" },
     { id: "board", x: bx + bw / 2 + 6, y: y + 166, w: bw / 2 - 6, h: 62, label: "Leaderboard", sub: "today's best" },
   ];
-  y += 0;
   for (const b of buttons) drawButton(b);
 
   const lb = boards.grand.topToday(3);
@@ -1031,7 +1025,7 @@ function frame(ts: number): void {
   lastTs = ts;
   const time = ts / 1000;
 
-  // booth idle behaviour: fall back to attract after 60s without input —
+  // booth idle behavior: fall back to attract after 60s without input —
   // but never while a player is entering their name for the leaderboard
   const enteringName = screen === "results" && nameActive && !savedScore;
   if ((screen === "results" || screen === "board") && !enteringName && params.get("display") !== "1" && ts - lastInteract > 60000) {

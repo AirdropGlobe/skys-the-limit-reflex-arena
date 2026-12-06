@@ -74,12 +74,4 @@ export class Leaderboard {
     const board = this.top(n);
     return board.length < n || score > board[board.length - 1].score;
   }
-
-  clear(): void {
-    try {
-      localStorage.removeItem(this.key());
-    } catch {
-      /* ignore */
-    }
-  }
 }
